@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | BiblioGest</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #183650, #397ba3);
+            color: #1e293b;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgb(0 0 0 / 18%);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            color: #183650;
+            font-size: 32px;
+        }
+
+        .brand span { color: #397ba3; }
+
+        .brand p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: 2px solid #9fd3ff;
+            border-color: #397ba3;
+        }
+
+        .errorlist {
+            color: #b42318;
+            font-size: 13px;
+            padding-left: 20px;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            background: #e8f1f9;
+            color: #254d70;
+            font-size: 13px;
+        }
+
+        .error-message {
+            background: #fcebea;
+            color: #b42318;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 9px;
+            background: #254d70;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #183650; }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        a {
+            color: #254d70;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover { text-decoration: underline; }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="login-container">
+
+        <div class="brand">
+            <h1>Biblio<span>Gest</span></h1>
+            <p>Sistema de gestión y consulta bibliográfica</p>
+        </div>
+
+        <h2>Bienvenido nuevamente</h2>
+
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if formulario.non_field_errors %}
+                <div class="message error-message">
+                    {{ formulario.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="field">
+                <label for="{{ formulario.username.id_for_label }}">
+                    Nombre de usuario
+                </label>
+                {{ formulario.username }}
+                {{ formulario.username.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ formulario.password.id_for_label }}">
+                    Contraseña
+                </label>
+                {{ formulario.password }}
+                {{ formulario.password.errors }}
+            </div>
+
+            {% if request.GET.next %}
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+            {% endif %}
+
+            <button type="submit">Iniciar sesión</button>
+        </form>
+
+        <div class="links">
+            ¿Todavía no tienes una cuenta?
+            <a href="{% url 'cuentas:registro' %}">Regístrate aquí</a>
+        </div>
+
+        <a href="{% url 'catalogo:inicio' %}" class="back">
+            ← Volver al catálogo
+        </a>
+
+    </main>
+</body>
+</html>

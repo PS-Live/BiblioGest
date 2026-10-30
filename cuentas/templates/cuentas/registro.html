@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | BiblioGest</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 35px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #183650, #397ba3);
+            color: #1e293b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 540px;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgb(0 0 0 / 18%);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            color: #183650;
+            font-size: 31px;
+        }
+
+        .brand span { color: #397ba3; }
+
+        .brand p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .intro {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: 2px solid #9fd3ff;
+            border-color: #397ba3;
+        }
+
+        .helptext {
+            display: block;
+            margin-top: 6px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .errorlist {
+            color: #b42318;
+            font-size: 13px;
+            padding-left: 20px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #fcebea;
+            color: #b42318;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 9px;
+            background: #254d70;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover { background: #183650; }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        a {
+            color: #254d70;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <div class="brand">
+            <h1>Biblio<span>Gest</span></h1>
+            <p>Sistema de gestión y consulta bibliográfica</p>
+        </div>
+
+        <h2>Crear una cuenta</h2>
+
+        <p class="intro">
+            Regístrate para acceder a tu cuenta y disfrutar
+            de las funcionalidades de BiblioGest.
+        </p>
+
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if formulario.non_field_errors %}
+                <div class="message">
+                    {{ formulario.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="field">
+                <label for="{{ formulario.first_name.id_for_label }}">Nombre</label>
+                {{ formulario.first_name }}
+                {{ formulario.first_name.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ formulario.last_name.id_for_label }}">Apellido</label>
+                {{ formulario.last_name }}
+                {{ formulario.last_name.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ formulario.email.id_for_label }}">Correo electrónico</label>
+                {{ formulario.email }}
+                {{ formulario.email.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ formulario.username.id_for_label }}">Nombre de usuario</label>
+                {{ formulario.username }}
+                {{ formulario.username.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ formulario.password1.id_for_label }}">Contraseña</label>
+                {{ formulario.password1 }}
+                {{ formulario.password1.errors }}
+                <small class="helptext">
+                    Utiliza una contraseña segura que cumpla los requisitos indicados.
+                </small>
+            </div>
+
+            <div class="field">
+                <label for="{{ formulario.password2.id_for_label }}">Confirmar contraseña</label>
+                {{ formulario.password2 }}
+                {{ formulario.password2.errors }}
+            </div>
+
+            <button type="submit">Crear mi cuenta</button>
+        </form>
+
+        <div class="links">
+            ¿Ya tienes una cuenta?
+            <a href="{% url 'cuentas:login' %}">Inicia sesión</a>
+            <br><br>
+            <a href="{% url 'catalogo:inicio' %}">← Volver al catálogo</a>
+        </div>
+
+    </main>
+</body>
+</html>

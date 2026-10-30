@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ libro.titulo }} | BiblioGest</title>
+
+    <style>
+        :root {
+            --primary: #254d70;
+            --primary-dark: #183650;
+            --background: #f3f6fa;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16794b;
+            --danger: #b42318;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        header {
+            background: var(--primary-dark);
+            color: white;
+            padding: 22px 6%;
+        }
+
+        .brand { margin: 0; font-size: 27px; }
+        .brand span { color: #9fd3ff; }
+
+        .subtitle {
+            margin: 7px 0 0;
+            color: #d6e5f3;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #254d70, #397ba3);
+            color: white;
+            padding: 35px 6%;
+        }
+
+        .hero h2 {
+            margin: 0 0 8px;
+            font-size: clamp(25px, 4vw, 34px);
+        }
+
+        .hero p {
+            margin: 0;
+            color: #e3eff9;
+            line-height: 1.6;
+        }
+
+        main {
+            width: min(1100px, 90%);
+            margin: 35px auto 60px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .detail-card {
+            display: grid;
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 38px;
+            padding: 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgb(15 23 42 / 5%);
+        }
+
+        .cover-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .book-cover, .cover-placeholder {
+            width: 100%;
+            max-width: 320px;
+            height: 450px;
+            border-radius: 12px;
+        }
+
+        .book-cover {
+            object-fit: contain;
+            background: #f8fafc;
+            padding: 8px;
+            box-shadow: 0 5px 18px rgb(15 23 42 / 10%);
+        }
+
+        .cover-placeholder {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #e8f1f9;
+            color: var(--muted);
+        }
+
+        .placeholder-icon { font-size: 60px; margin-bottom: 15px; }
+
+        .book-information { min-width: 0; }
+
+        .category {
+            display: inline-block;
+            background: #e8f1f9;
+            color: var(--primary);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 17px;
+        }
+
+        .book-title {
+            font-size: clamp(26px, 4vw, 35px);
+            margin: 0 0 10px;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        .book-author {
+            font-size: 16px;
+            color: var(--muted);
+            margin: 0 0 25px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin: 25px 0 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .description {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .description-empty {
+            color: var(--muted);
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        .metadata {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metadata-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 0;
+        }
+
+        .metadata-label {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .metadata-value {
+            font-size: 15px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .inventory {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .inventory h3 { margin: 0 0 15px; font-size: 17px; }
+
+        .inventory-numbers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .inventory-number {
+            text-align: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 13px;
+        }
+
+        .inventory-number strong {
+            display: block;
+            font-size: 25px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .inventory-number span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .availability {
+            padding: 12px 15px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .available { background: #e7f6ed; color: var(--success); }
+        .unavailable { background: #fcebea; color: var(--danger); }
+
+        .footer-actions {
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+
+        .btn-secondary { background: #e8f1f9; color: var(--primary); }
+        .btn-secondary:hover { background: #d7e7f4; }
+
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; }
+
+        .message {
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            background: #e7f6ed;
+            color: #16794b;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px;
+            font-size: 13px;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 800px) {
+            .detail-card { grid-template-columns: 1fr; gap: 28px; }
+            .book-cover, .cover-placeholder { max-width: 280px; height: 390px; }
+            .cover-container { justify-content: center; }
+        }
+
+        @media (max-width: 520px) {
+            main { width: 94%; }
+            .detail-card { padding: 19px; }
+            .metadata { grid-template-columns: 1fr; }
+            .footer-actions { flex-direction: column; }
+            .btn { text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="brand">Biblio<span>Gest</span></h1>
+    <p class="subtitle">Sistema de gestión y consulta bibliográfica</p>
+</header>
+
+<section class="hero">
+    <h2>Información del libro</h2>
+    <p>Consulta los detalles bibliográficos y la disponibilidad de este ejemplar.</p>
+</section>
+
+<main>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <a href="{% url 'catalogo:inicio' %}" class="back-link">
+        ← Volver al catálogo
+    </a>
+
+    <article class="detail-card">
+
+        <div class="cover-container">
+
+            {% if libro.portada %}
+                <img
+                    src="{{ libro.portada.url }}"
+                    alt="Portada de {{ libro.titulo }}"
+                    class="book-cover"
+                >
+            {% else %}
+                <div class="cover-placeholder">
+                    <span class="placeholder-icon">📚</span>
+                    <span>Sin portada disponible</span>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="book-information">
+
+            <span class="category">{{ libro.categoria.nombre }}</span>
+
+            <h1 class="book-title">{{ libro.titulo }}</h1>
+
+            <p class="book-author">Escrito por {{ libro.autor }}</p>
+
+            <h2 class="section-title">Descripción</h2>
+
+            {% if libro.descripcion %}
+                <p class="description">{{ libro.descripcion }}</p>
+            {% else %}
+                <p class="description-empty">
+                    No hay una descripción registrada para este libro.
+                </p>
+            {% endif %}
+
+            <h2 class="section-title">Datos bibliográficos</h2>
+
+            <div class="metadata">
+
+                <div class="metadata-item">
+                    <span class="metadata-label">ISBN</span>
+                    <span class="metadata-value">{{ libro.isbn }}</span>
+                </div>
+
+                <div class="metadata-item">
+                    <span class="metadata-label">Editorial</span>
+                    <span class="metadata-value">
+                        {% if libro.editorial %}
+                            {{ libro.editorial }}
+                        {% else %}
+                            No registrada
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="metadata-item">
+                    <span class="metadata-label">Año de publicación</span>
+                    <span class="metadata-value">
+                        {% if libro.anio_publicacion %}
+                            {{ libro.anio_publicacion }}
+                        {% else %}
+                            No registrado
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="metadata-item">
+                    <span class="metadata-label">Categoría</span>
+                    <span class="metadata-value">{{ libro.categoria.nombre }}</span>
+                </div>
+
+            </div>
+
+            <div class="inventory">
+
+                <h3>Disponibilidad de ejemplares</h3>
+
+                <div class="inventory-numbers">
+
+                    <div class="inventory-number">
+                        <strong>{{ libro.cantidad_total }}</strong>
+                        <span>Ejemplares totales</span>
+                    </div>
+
+                    <div class="inventory-number">
+                        <strong>{{ libro.cantidad_disponible }}</strong>
+                        <span>Ejemplares disponibles</span>
+                    </div>
+
+                </div>
+
+                {% if libro.esta_disponible %}
+                    <div class="availability available">
+                        ✓ Libro disponible
+                    </div>
+                {% else %}
+                    <div class="availability unavailable">
+                        ✕ Libro no disponible actualmente
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="footer-actions">
+
+                <a href="{% url 'catalogo:inicio' %}" class="btn btn-primary">
+                    Volver al catálogo
+                </a>
+
+                {% if perms.catalogo.change_libro %}
+                    <a
+                        href="{% url 'catalogo:editar' libro.id %}"
+                        class="btn btn-secondary"
+                    >
+                        Editar libro
+                    </a>
+                {% endif %}
+
+                {% if perms.catalogo.delete_libro %}
+                    <a
+                        href="{% url 'catalogo:eliminar' libro.id %}"
+                        class="btn btn-danger"
+                    >
+                        Eliminar libro
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+    BiblioGest · Sistema de gestión bibliográfica
+</footer>
+
+</body>
+</html>

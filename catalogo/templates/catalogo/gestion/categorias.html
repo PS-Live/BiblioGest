@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de categorías | BiblioGest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #254d70;
+            --primary-dark: #183650;
+            --background: #f3f6fa;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .navbar {
+            background: var(--primary-dark);
+            padding: 18px 6%;
+        }
+
+        .brand {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .brand span { color: #9fd3ff; }
+
+        .container-main {
+            width: min(1100px, 92%);
+            margin: 45px auto 65px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: var(--primary-dark);
+            font-size: 29px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgb(15 23 42 / 4%);
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 13px;
+            padding: 15px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 16px 15px;
+            font-size: 14px;
+        }
+
+        .category-name {
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        .description {
+            color: var(--muted);
+            max-width: 400px;
+        }
+
+        .btn {
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .btn-edit {
+            background: #e8f1f9;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .btn-edit:hover { background: #d7e7f4; }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+            text-decoration: none;
+        }
+
+        .btn-delete:hover { background: #fecaca; }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .empty {
+            padding: 45px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty h3 {
+            color: var(--primary-dark);
+            font-size: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            background: #e7f6ed;
+            color: #16794b;
+        }
+
+        .message.error {
+            background: #fcebea;
+            color: #b42318;
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 23px;
+        }
+
+        footer {
+            text-align: center;
+            background: white;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            padding: 24px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container-main { margin-top: 28px; }
+            .panel { padding: 15px; }
+            .page-heading h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'catalogo:inicio' %}" class="brand">
+        Biblio<span>Gest</span>
+    </a>
+</nav>
+
+<main class="container-main">
+
+    <section class="page-heading">
+        <div>
+            <h1>Gestión de categorías</h1>
+            <p>Administra las categorías que organizan el catálogo bibliográfico.</p>
+        </div>
+
+        {% if perms.catalogo.add_categoria %}
+            <a href="{% url 'catalogo:registrar_categoria' %}" class="btn btn-primary">
+                + Nueva categoría
+            </a>
+        {% endif %}
+    </section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <section class="panel">
+
+        {% if categorias %}
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>Descripción</th>
+                            <th>Libros asociados</th>
+                            {% if perms.catalogo.change_categoria or perms.catalogo.delete_categoria %}
+                                <th>Acciones</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for categoria in categorias %}
+
+                            <tr>
+                                <td class="category-name">
+                                    {{ categoria.nombre }}
+                                </td>
+
+                                <td class="description">
+                                    {% if categoria.descripcion %}
+                                        {{ categoria.descripcion }}
+                                    {% else %}
+                                        Sin descripción
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {{ categoria.libro_set.count }}
+                                </td>
+
+                                {% if perms.catalogo.change_categoria or perms.catalogo.delete_categoria %}
+                                    <td>
+                                        <div class="actions">
+
+                                            {% if perms.catalogo.change_categoria %}
+                                                <a
+                                                    href="{% url 'catalogo:editar_categoria' categoria.id %}"
+                                                    class="btn btn-edit"
+                                                >
+                                                    Editar
+                                                </a>
+                                            {% endif %}
+
+                                            {% if perms.catalogo.delete_categoria %}
+                                                <a
+                                                    href="{% url 'catalogo:eliminar_categoria' categoria.id %}"
+                                                    class="btn btn-delete"
+                                                >
+                                                    Eliminar
+                                                </a>
+                                            {% endif %}
+
+                                        </div>
+                                    </td>
+                                {% endif %}
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+                <h3>No hay categorías registradas</h3>
+                <p>Cuando registres una categoría, aparecerá en esta sección.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <div class="footer-actions">
+        <a href="{% url 'catalogo:inicio' %}" class="btn btn-outline-secondary">
+            Volver al catálogo
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    BiblioGest · Administración de categorías
+</footer>
+
+</body>
+</html>

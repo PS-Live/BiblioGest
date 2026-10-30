@@ -1,0 +1,122 @@
+<style>
+    .category-form-container {
+        max-width: 760px;
+        margin: 45px auto;
+        padding: 35px;
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .category-form-container h1 {
+        color: #173b68;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .category-form-container .subtitle {
+        color: #718096;
+        margin-bottom: 30px;
+    }
+
+    .category-form-container label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #263b53;
+    }
+
+    .category-form-container .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d8e0ea;
+        border-radius: 9px;
+        margin-bottom: 20px;
+    }
+
+    .category-form-container .form-control:focus {
+        border-color: #2878c8;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(40, 120, 200, 0.12);
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn-primary-custom,
+    .btn-secondary-custom {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 9px;
+        text-decoration: none;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-primary-custom {
+        background: #1769aa;
+        color: white;
+    }
+
+    .btn-primary-custom:hover {
+        background: #10558e;
+        color: white;
+    }
+
+    .btn-secondary-custom {
+        background: #edf1f5;
+        color: #34465a;
+    }
+
+    .errorlist {
+        color: #c62828;
+        padding-left: 20px;
+        margin-top: -12px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="category-form-container">
+    <h1>{{ titulo_pagina }}</h1>
+    <p class="subtitle">
+        Completa los datos para mantener organizado el catálogo de BiblioGest.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for campo in formulario %}
+            <div>
+                <label for="{{ campo.id_for_label }}">
+                    {{ campo.label }}
+                </label>
+
+                {{ campo }}
+
+                {% if campo.errors %}
+                    {{ campo.errors }}
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if formulario.non_field_errors %}
+            {{ formulario.non_field_errors }}
+        {% endif %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary-custom">
+                {{ accion }}
+            </button>
+
+            <a href="{% url 'catalogo:categorias' %}"
+               class="btn-secondary-custom">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>

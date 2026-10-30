@@ -1,0 +1,125 @@
+<style>
+    .delete-container {
+        max-width: 650px;
+        margin: 65px auto;
+        padding: 40px;
+        background: #ffffff;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .warning-icon {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #fff0ed;
+        color: #d84343;
+        font-size: 36px;
+        font-weight: bold;
+    }
+
+    .delete-container h1 {
+        color: #263b53;
+        font-size: 27px;
+        margin-bottom: 15px;
+    }
+
+    .delete-container p {
+        color: #68788b;
+        line-height: 1.7;
+    }
+
+    .category-name {
+        display: inline-block;
+        margin: 15px 0;
+        padding: 12px 20px;
+        border-radius: 9px;
+        background: #f0f5fa;
+        color: #173b68;
+        font-weight: 700;
+    }
+
+    .warning-message {
+        margin-top: 15px;
+        padding: 13px;
+        border-radius: 9px;
+        background: #fff8e6;
+        color: #8a6417;
+        font-size: 14px;
+    }
+
+    .delete-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+    .btn-delete,
+    .btn-cancel {
+        padding: 12px 22px;
+        border: none;
+        border-radius: 9px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .btn-delete {
+        background: #d84343;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #b92f2f;
+    }
+
+    .btn-cancel {
+        background: #edf1f5;
+        color: #34465a;
+    }
+
+    .btn-cancel:hover {
+        background: #dfe6ed;
+        color: #263b53;
+    }
+</style>
+
+<div class="delete-container">
+    <div class="warning-icon">!</div>
+
+    <h1>¿Eliminar esta categoría?</h1>
+
+    <p>
+        Estás a punto de eliminar la siguiente categoría de BiblioGest:
+    </p>
+
+    <div class="category-name">
+        {{ categoria.nombre }}
+    </div>
+
+    <div class="warning-message">
+        Esta acción es permanente. No podrás recuperar la categoría después de eliminarla.
+        Si tiene libros asociados, el sistema impedirá su eliminación.
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="delete-actions">
+            <button type="submit" class="btn-delete">
+                Sí, eliminar categoría
+            </button>
+
+            <a href="{% url 'catalogo:categorias' %}" class="btn-cancel">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
