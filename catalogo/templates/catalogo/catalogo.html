@@ -1,6 +1,7 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -486,7 +487,7 @@
 
                 {% if libro.portada %}
                     <img
-                        src="{{ libro.portada.url }}"
+                        src="{% static 'catalogo/'|add:libro.portada.name %}"
                         alt="Portada de {{ libro.titulo }}"
                         class="book-cover"
                         loading="lazy"
