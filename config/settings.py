@@ -36,6 +36,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'cloudinary',
+    'cloudinary_storage',
     'catalogo',
     'cuentas',
 ]
@@ -148,7 +150,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
     },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
@@ -157,13 +159,21 @@ STORAGES = {
 
 
 # ==========================================================
+# CLOUDINARY
+# ==========================================================
+
+CLOUDINARY_STORAGE = {
+    "CLOUD_NAME": "xeoy1jl8",
+    "API_KEY": os.environ.get("CLOUDINARY_API_KEY"),
+    "API_SECRET": os.environ.get("CLOUDINARY_API_SECRET"),
+}
+
+
+# ==========================================================
 # ARCHIVOS MULTIMEDIA
 # ==========================================================
 
 MEDIA_URL = '/media/'
-
-MEDIA_ROOT = BASE_DIR / 'media'
-
 
 # ==========================================================
 # SEGURIDAD PARA PRODUCCIÓN
