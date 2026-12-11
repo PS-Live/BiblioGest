@@ -192,7 +192,7 @@
                                 <small class="text-muted">Portada actual:</small>
                                 <br>
                                 <img
-                                    src="{{ libro.portada.url }}"
+                                    src="{% static 'catalogo/'|add:libro.portada.name %}"
                                     alt="Portada de {{ libro.titulo }}"
                                     class="current-cover"
                                 >

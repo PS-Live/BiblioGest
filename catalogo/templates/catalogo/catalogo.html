@@ -20,7 +20,9 @@
             --danger: #b42318;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -48,7 +50,9 @@
             font-size: 27px;
         }
 
-        .brand span { color: #9fd3ff; }
+        .brand span {
+            color: #9fd3ff;
+        }
 
         .subtitle {
             margin: 7px 0 0;
@@ -84,7 +88,9 @@
             background: transparent;
         }
 
-        .account-link:hover { background: #254d70; }
+        .account-link:hover {
+            background: #254d70;
+        }
 
         .hero {
             background: linear-gradient(135deg, #254d70, #397ba3);
@@ -115,7 +121,9 @@
             margin-bottom: 25px;
         }
 
-        input, select, button {
+        input,
+        select,
+        button {
             width: 100%;
             min-height: 45px;
             padding: 11px 13px;
@@ -124,12 +132,14 @@
             font: inherit;
         }
 
-        input, select {
+        input,
+        select {
             background: white;
             color: var(--text);
         }
 
-        input:focus, select:focus {
+        input:focus,
+        select:focus {
             outline: 2px solid #9fd3ff;
             outline-offset: 2px;
         }
@@ -143,7 +153,9 @@
             transition: background 0.2s ease;
         }
 
-        button:hover { background: var(--primary-dark); }
+        button:hover {
+            background: var(--primary-dark);
+        }
 
         .management-bar {
             display: flex;
@@ -198,7 +210,9 @@
             color: var(--primary);
         }
 
-        .btn-edit:hover { background: #d7e7f4; }
+        .btn-edit:hover {
+            background: #d7e7f4;
+        }
 
         .results {
             color: var(--muted);
@@ -229,7 +243,8 @@
             box-shadow: 0 10px 24px rgb(15 23 42 / 9%);
         }
 
-        .book-cover, .book-cover-placeholder {
+        .book-cover,
+        .book-cover-placeholder {
             width: 100%;
             height: 260px;
             margin-bottom: 17px;
@@ -290,6 +305,18 @@
             font-size: 14px;
         }
 
+        /* Identificación ISBN-13 */
+        .book-isbn {
+            color: var(--muted);
+            font-size: 13px;
+            margin: -5px 0 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .book-isbn strong {
+            color: var(--primary);
+        }
+
         .description {
             font-size: 14px;
             line-height: 1.6;
@@ -306,8 +333,13 @@
             font-weight: bold;
         }
 
-        .available { color: var(--success); }
-        .unavailable { color: var(--danger); }
+        .available {
+            color: var(--success);
+        }
+
+        .unavailable {
+            color: var(--danger);
+        }
 
         .card-actions {
             display: flex;
@@ -326,7 +358,9 @@
             grid-column: 1 / -1;
         }
 
-        .empty h3 { color: var(--text); }
+        .empty h3 {
+            color: var(--text);
+        }
 
         .clear-link {
             display: inline-block;
@@ -355,19 +389,48 @@
         }
 
         @media (max-width: 850px) {
-            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .toolbar { grid-template-columns: 1fr 1fr; }
-            .toolbar button { grid-column: 1 / -1; }
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .toolbar button {
+                grid-column: 1 / -1;
+            }
         }
 
         @media (max-width: 560px) {
-            .grid, .toolbar { grid-template-columns: 1fr; }
-            .toolbar button { grid-column: auto; }
-            main { width: 92%; }
-            .hero { padding: 32px 6%; }
-            .book-card { padding: 19px; }
-            .management-actions { width: 100%; }
-            .management-actions .btn { flex: 1; }
+            .grid,
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar button {
+                grid-column: auto;
+            }
+
+            main {
+                width: 92%;
+            }
+
+            .hero {
+                padding: 32px 6%;
+            }
+
+            .book-card {
+                padding: 19px;
+            }
+
+            .management-actions {
+                width: 100%;
+            }
+
+            .management-actions .btn {
+                flex: 1;
+            }
         }
     </style>
 </head>
@@ -376,24 +439,30 @@
 
 <header>
     <div class="header-content">
+
         <div>
             <h1 class="brand">Biblio<span>Gest</span></h1>
             <p class="subtitle">Sistema de gestión y consulta bibliográfica</p>
         </div>
 
         <div class="account-actions">
+
             {% if user.is_authenticated %}
+
                 <a href="{% url 'cuentas:panel' %}" class="account-link">
                     Mi cuenta
                 </a>
 
                 <form method="post" action="{% url 'cuentas:logout' %}">
                     {% csrf_token %}
+
                     <button type="submit" class="account-link">
                         Cerrar sesión
                     </button>
                 </form>
+
             {% else %}
+
                 <a href="{% url 'cuentas:login' %}" class="account-link">
                     Iniciar sesión
                 </a>
@@ -401,7 +470,9 @@
                 <a href="{% url 'cuentas:registro' %}" class="account-link">
                     Crear cuenta
                 </a>
+
             {% endif %}
+
         </div>
     </div>
 </header>
@@ -420,6 +491,7 @@
     {% endif %}
 
     {% if perms.catalogo.add_libro or perms.catalogo.view_categoria %}
+
         <section class="management-bar">
 
             <p>
@@ -448,9 +520,11 @@
 
             </div>
         </section>
+
     {% endif %}
 
     <form method="get" class="toolbar">
+
         <input
             type="search"
             name="q"
@@ -470,9 +544,11 @@
                     {{ categoria.nombre }}
                 </option>
             {% endfor %}
+
         </select>
 
         <button type="submit">Buscar libros</button>
+
     </form>
 
     <p class="results" aria-live="polite">
@@ -486,20 +562,26 @@
             <article class="book-card">
 
                 {% if libro.portada %}
+
                     <img
                         src="{% static 'catalogo/'|add:libro.portada.name %}"
                         alt="Portada de {{ libro.titulo }}"
                         class="book-cover"
                         loading="lazy"
                     >
+
                 {% else %}
+
                     <div class="book-cover-placeholder">
                         <span class="placeholder-icon">📚</span>
                         <span>Sin portada disponible</span>
                     </div>
+
                 {% endif %}
 
-                <span class="category">{{ libro.categoria.nombre }}</span>
+                <span class="category">
+                    {{ libro.categoria.nombre }}
+                </span>
 
                 <h3>
                     <a class="book-title-link"
@@ -508,27 +590,41 @@
                     </a>
                 </h3>
 
-                <p class="author">Por {{ libro.autor }}</p>
+                <p class="author">
+                    Por {{ libro.autor }}
+                </p>
+
+                <p class="book-isbn">
+                    <strong>ISBN-13:</strong> {{ libro.isbn }}
+                </p>
 
                 {% if libro.descripcion %}
-                    <p class="description">{{ libro.descripcion }}</p>
+                    <p class="description">
+                        {{ libro.descripcion }}
+                    </p>
                 {% endif %}
 
                 <div class="availability {% if libro.esta_disponible %}available{% else %}unavailable{% endif %}">
+
                     {% if libro.esta_disponible %}
                         Disponible · {{ libro.cantidad_disponible }} ejemplar(es)
                     {% else %}
                         No disponible actualmente
                     {% endif %}
+
                 </div>
 
                 {% if perms.catalogo.change_libro %}
+
                     <div class="card-actions">
+
                         <a href="{% url 'catalogo:editar' libro.id %}"
                            class="btn btn-edit">
                             Editar libro
                         </a>
+
                     </div>
+
                 {% endif %}
 
             </article>
@@ -537,7 +633,10 @@
 
             <div class="empty">
                 <h3>No encontramos libros</h3>
-                <p>Prueba otra búsqueda o selecciona una categoría diferente.</p>
+
+                <p>
+                    Prueba otra búsqueda o selecciona una categoría diferente.
+                </p>
 
                 <a class="clear-link" href="{% url 'catalogo:inicio' %}">
                     Ver todos los libros
